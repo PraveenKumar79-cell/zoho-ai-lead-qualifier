@@ -47,6 +47,20 @@ CRM org variables, workflow rules.
 - **Next action:** send a short discovery email before spending call time
 - **Email draft:** a short first-touch email, which still needs the fix described above
 
+## Screenshots
+
+**1. The Deluge function in Zoho** ([docs/delugecode.png](docs/delugecode.png))
+The function reads the lead, calls the Claude API and writes the results back.
+
+**2. AI fields on Ananya Rao's lead** ([docs/filled%20ai%20fields.png](docs/filled%20ai%20fields.png))
+AI Score 92, AI Rating Hot, the next action and the email draft.
+
+**3. Follow-up task created automatically** ([docs/task%20created.png](docs/task%20created.png))
+"[Hot lead] Call within 24h…", High priority, due the same day.
+
+**4. Execution log** ([docs/responselog.png](docs/responselog.png))
+A successful run on Sara Thomas (score 8, Cold). It shows the Zoho read, the Claude call (about 1.1K input and 0.3K output tokens) and the write-back.
+
 ## Files
 | File | What it is |
 |---|---|
