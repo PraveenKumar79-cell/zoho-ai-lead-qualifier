@@ -5,6 +5,8 @@
 > personalised first email — and Hot/Warm leads get a follow-up task. Zero manual
 > triage.
 
+**Demo video (2 min):** https://www.loom.com/share/cb8bb25844e44b32ab26ebbe0b41e012
+
 ## The problem
 Sales teams receive leads from web forms, chat, trade shows and referrals.
 Someone has to read each one, decide if it's worth chasing, and write a first
@@ -125,6 +127,6 @@ Expected: Ananya ≈ Hot, Rahul/David ≈ Warm–Hot, Sara ≈ Cold, Priya ≈ C
 - [x] Zoho fields, test leads and a successful manual run
 - [ ] Re-test on Ananya Rao and confirm the Hot follow-up task appears
 - [ ] Turn on the workflow rule and confirm a new lead is scored automatically
-- [ ] 2-min Loom: create a lead → refresh → AI fields + task appear
+- [x] 2-min Loom: create a lead → refresh → AI fields + task appear (linked at the top)
 - [ ] Screenshot of the "AI Insights" section
 - [ ] Measure triage time before and after, then replace the estimate with the real figure
