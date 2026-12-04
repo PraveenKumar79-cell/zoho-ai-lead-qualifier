@@ -21,7 +21,7 @@ New lead created in Zoho CRM
 Deluge custom function  ai_lead_qualifier
         │  builds prompt: ICP + scoring rubric + lead data
         ▼
-Claude API (claude-opus-5-5, structured JSON output)
+Claude API (claude-haiku-5-5, structured JSON output)
         │  returns score, rating, summary, next action, email draft
         ▼
 Zoho CRM: lead fields updated  ──►  Task created for owner (Hot = today, Warm = +2 days)
@@ -125,8 +125,8 @@ Expected: Ananya ≈ Hot, Rahul/David ≈ Warm–Hot, Sara ≈ Cold, Priya ≈ C
 ---
 
 ## Cost & tuning
-- One lead ≈ 1–2K tokens → roughly **$0.01–0.03 per lead** on Opus 5.5.
-- To cut cost ~40×, change `modelId` to `claude-haiku-5-5` — test quality on your sample first.
+- The function uses **claude-haiku-5-5** for lower cost during testing. One lead is about 1–2K tokens, so the cost is well under a cent per lead on Haiku.
+- For best quality, change `modelId` to `claude-opus-5-5` (about 40× the cost) and compare the results on your sample leads.
 - Edit the `ICP` text at the top of the function to fit any business.
 
 ## Ideas to extend (shows initiative in interviews)
