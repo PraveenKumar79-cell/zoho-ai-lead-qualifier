@@ -15,7 +15,7 @@ ICP = "We sell CRM implementation and automation services. "
 	+ "Strong signals: asks for demo/pricing, mentions Zoho, CRM, automation, "
 	+ "or replacing spreadsheets. Decision makers: Founder, CEO, Director, "
 	+ "Head of Sales/Operations, IT Manager.";
-modelId = "claude-opus-5-5";
+modelId = "claude-haiku-5-5";   // cheaper for testing; switch to "claude-opus-5-5" for best quality
 
 // ---------- 2. Read the lead ----------
 lead = zoho.crm.getRecordById("Leads", leadId);
