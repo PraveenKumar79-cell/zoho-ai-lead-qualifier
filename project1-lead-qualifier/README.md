@@ -28,6 +28,23 @@ Zoho CRM: lead fields updated  ──►  Task created for owner (Hot = today, W
 **Tools used:** Zoho CRM, Deluge, Claude API (Messages API, structured outputs),
 CRM org variables, workflow rules.
 
+## Results so far
+
+| Check | Status |
+|---|---|
+| 6 AI fields and 5 test leads created in Zoho CRM | ✅ Done |
+| Function run by hand on a test lead (Priya Nair) | ✅ Done: score 10, rating Cold, summary, next action and email draft written back, AI Processed = true, no task created (correct for a Cold lead) |
+| Prompt fix: no invented earlier contact, line-break fix in subject | ✅ Written, ⏳ not yet re-tested in Zoho |
+| Re-test on a Hot lead (Ananya Rao, expected Hot with a follow-up task) | ⏳ Pending |
+| Workflow rule triggers the function on new leads | ⏳ Pending |
+| Time saved per lead | ⏳ Not measured yet |
+
+**Example output (Priya Nair, a lead with almost no data):**
+- **Score:** 10, **Rating:** Cold
+- **Summary:** notes the missing role, company, industry, size and description
+- **Next action:** send a short discovery email before spending call time
+- **Email draft:** a short first-touch email, which still needs the fix described above
+
 ## Files
 | File | What it is |
 |---|---|
@@ -104,7 +121,10 @@ Expected: Ananya ≈ Hot, Rahul/David ≈ Warm–Hot, Sara ≈ Cold, Priya ≈ C
 5. **Claude connector demo**: ask Claude (with the Zoho CRM connector) "show me today's Hot leads and draft call notes".
 
 ## Portfolio checklist
+- [x] Code, prompt notes and setup guide on GitHub (no API key in the repo)
+- [x] Zoho fields, test leads and a successful manual run
+- [ ] Re-test on Ananya Rao and confirm the Hot follow-up task appears
+- [ ] Turn on the workflow rule and confirm a new lead is scored automatically
 - [ ] 2-min Loom: create a lead → refresh → AI fields + task appear
 - [ ] Screenshot of the "AI Insights" section
-- [ ] This README + prompt.md on GitHub (no API key!)
-- [ ] One line of impact: "Cuts lead triage from ~5 min to 0 per lead"
+- [ ] Measure triage time before and after, then replace the estimate with the real figure
