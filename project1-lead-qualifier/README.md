@@ -38,7 +38,7 @@ CRM org variables, workflow rules.
 | Function run by hand on a test lead (Priya Nair) | ✅ Done: score 10, rating Cold, summary, next action and email draft written back, AI Processed = true, no task created (correct for a Cold lead) |
 | Prompt fix: no invented earlier contact, line-break fix in subject | ✅ Written, ⏳ not yet re-tested in Zoho |
 | Re-test on a Hot lead (Ananya Rao, expected Hot with a follow-up task) | ⏳ Pending |
-| Workflow rule triggers the function on new leads | ⏳ Pending |
+| Workflow rule triggers the function automatically | ✅ Done: runs when Lead Status is edited (tested). Create trigger still to add |
 | Time saved per lead | ⏳ Not measured yet |
 
 **Example output (Priya Nair, a lead with almost no data):**
@@ -114,9 +114,15 @@ Put them in a new section called **"AI Insights"** — it looks great in demos.
 
 ### 5. Trigger it automatically
 **Setup → Automation → Workflow Rules → Create Rule**
-- Module: Leads, When: **On a record action → Create**
-- Condition: All leads
+- Module: Leads, When: **On a record action → Edit**, with the field **Lead Status** selected
 - Instant action: **Function → ai_lead_qualifier**
+
+The function skips leads already marked AI Processed, so each lead is scored once.
+Tested: changing a lead's status runs the function automatically.
+
+*Note:* the rule runs when Lead Status is edited, not when a lead is created. To score
+every new lead on creation, create a second rule with **On a record action → Create**
+and the same action. The AI Processed check prevents duplicate scoring.
 
 ### 6. Test with sample data
 **Leads → Import** → [sample-leads.csv](sample-leads.csv) (note: imports may not fire
@@ -141,7 +147,8 @@ Expected: Ananya ≈ Hot, Rahul/David ≈ Warm–Hot, Sara ≈ Cold, Priya ≈ C
 - [x] Code, prompt notes and setup guide on GitHub (no API key in the repo)
 - [x] Zoho fields, test leads and a successful manual run
 - [ ] Re-test on Ananya Rao and confirm the Hot follow-up task appears
-- [ ] Turn on the workflow rule and confirm a new lead is scored automatically
+- [x] Workflow rule runs the function automatically (Lead Status edit, tested)
+- [ ] Add a Create trigger so new leads are scored on creation
 - [x] 2-min Loom: create a lead → refresh → AI fields + task appear (linked at the top)
 - [ ] Screenshot of the "AI Insights" section
 - [ ] Measure triage time before and after, then replace the estimate with the real figure
