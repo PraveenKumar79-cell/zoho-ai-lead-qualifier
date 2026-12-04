@@ -99,7 +99,8 @@ Field reference:
 | AI Rating | Pick List: Hot, Warm, Cold | `AI_Rating` |
 | AI Summary | Multi Line (Large) | `AI_Summary` |
 | AI Next Action | Single Line | `AI_Next_Action` |
-| AI Email Draft | Multi Line (Large) | `AI_Email_Draft` |
+| AI Email Subject | Single Line | `AI_Email_Subject` |
+| AI Email Draft | Multi Line (Large) | `AI_Email_Draft` (body only) |
 | AI Processed | Checkbox | `AI_Processed` |
 
 Put them in a new section called **"AI Insights"** — it looks great in demos.

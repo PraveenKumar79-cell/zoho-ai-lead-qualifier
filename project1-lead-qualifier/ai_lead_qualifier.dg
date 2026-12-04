@@ -134,10 +134,12 @@ update.put("AI_Score", result.get("score").toLong());
 update.put("AI_Rating", result.get("rating"));
 update.put("AI_Summary", result.get("summary"));
 update.put("AI_Next_Action", result.get("next_action"));
-// Normalise: turn any literal backslash-n text from the model into real line breaks
+// Subject goes in its own field, so no joining newline is needed.
+// The body already has real line breaks from Claude's JSON reply.
 subj = result.get("email_subject").replaceAll("\\\\n", " ").trim();
-bodyTxt = result.get("email_body").replaceAll("\\\\n", "\n");
-update.put("AI_Email_Draft", "Subject: " + subj + "\n\n" + bodyTxt);
+bodyTxt = result.get("email_body");
+update.put("AI_Email_Subject", subj);
+update.put("AI_Email_Draft", bodyTxt);
 update.put("AI_Processed", true);
 updateResp = zoho.crm.updateRecord("Leads", leadId, update);
 info updateResp;
